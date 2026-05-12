@@ -1,46 +1,109 @@
 # Chartmetric — Frontend Take-Home Challenge
 
-Welcome! This is a small take-home challenge for the Chartmetric Frontend Engineering Internship. We're excited to see how you think about UI, state, and code structure.
+Welcome! This is a small take-home for the Chartmetric Frontend Engineering Internship. We're excited to see how you think about UI, state, and code structure.
 
 ---
 
 ## The Challenge: Top Tracks Table
 
-At Chartmetric we help artists, labels, and managers make sense of streaming and social data. Tables of tracks — sortable, searchable, and easy to scan — are one of the most-used surfaces in the product.
+At Chartmetric we help artists, labels, and managers make sense of streaming and social data. Tables of tracks — sortable, searchable, easy to scan — are one of the most-used surfaces in the product.
 
-Your job: **build a small "Top Tracks" component** that displays the list of tracks provided in `src/data/tracks.json` and lets the user sort and search them.
+Your job: **finish a "Top Tracks" feature**. We've scaffolded the project for you with the same patterns you'd see in our real codebase: a generic `CMTable` component from our design system and a feature folder (`TracksTable`) that consumes it. The scaffold builds and runs as-is, but the table is mostly empty. Your job is to fill it in.
 
-You don't need to integrate with a real API. You don't need to make it pixel-perfect. You don't need to write a backend. We want to see you write clean, idiomatic React + TypeScript.
+You don't need to integrate with a real API. You don't need pixel-perfect design. You don't need a backend. We want to see you write clean, idiomatic React + TypeScript.
+
+---
+
+## Project Layout
+
+```
+src/
+├── App.tsx                              ← already renders <TracksTable />
+├── types.ts                             ← `Track` type (don't modify)
+├── data/
+│   └── tracks.json                      ← 25 mock tracks (don't modify)
+└── components/
+    ├── shared/
+    │   └── CMTable/                     ← our internal table component
+    │       ├── CMTable.tsx              ← treat this like a library — use it, don't change it
+    │       ├── CMTableSearchBar.tsx
+    │       ├── useCMTableSearch.ts
+    │       ├── types.ts                 ← CMColumn, CMTableSortDirection, etc.
+    │       └── index.ts
+    └── TracksTable/                     ← **THIS IS WHERE YOU WORK**
+        ├── TracksTable.tsx              ← skeleton with TODOs
+        ├── utils.ts                     ← formatter skeletons
+        └── TracksTable.module.css
+```
+
+**You should mostly only edit files inside `src/components/TracksTable/`.** Treat `src/components/shared/CMTable/` as an external library — read its types and use it, but don't modify it. This mirrors how you'd consume our design system at Chartmetric.
 
 ---
 
 ## Must-Haves
 
-These are the core requirements. Please complete all of them.
+These are the core requirements. The TODO comments in `TracksTable.tsx` and `utils.ts` walk you through them.
 
-1. **Render the tracks as a table** with these columns, in this order:
-   - Track name
-   - Artist
+1. **Render 5 columns**, in this order:
+   - Track name (sortable)
+   - Artist (sortable optional)
    - ISRC
-   - Spotify streams
-   - Release date
+   - Spotify streams (sortable)
+   - Release date (sortable)
 
-2. **Sortable columns.** At least these three columns must be sortable by clicking the header:
-   - Track name (alphabetical)
-   - Spotify streams (numerical)
-   - Release date (chronological)
+2. **At least 3 sortable columns.** Clicking a header toggles asc/desc. Only one column is sorted at a time. `CMTable` handles the sort UI and logic for you — you just need to set `isSortable: true` and the correct `type` on each column.
 
-   Clicking a header should sort by that column. Clicking the same header again should toggle the sort direction (ascending ↔ descending). Only one column is sorted at a time.
+3. **Search input.** Use `useCMTableSearch` + `<CMTableSearchBar />` to filter rows in real time by **track name or artist name** (case-insensitive, partial match).
 
-3. **Visible sort indicator.** It must be obvious to the user which column is currently sorted and in which direction (e.g. an arrow icon next to the header).
+4. **Empty state.** When the search yields no results, `CMTable` shows the `emptyStateText` prop. Make sure the message is helpful.
 
-4. **Search input.** Add a text input above the table that filters rows in real time by **track name or artist name** (case-insensitive, partial match).
+5. **Number formatting.** Implement `formatStreams` in `utils.ts` so streams render as `2.51B`, `985M`, etc. — not `2510000000`. Wire it up via the column's `valueFormatter`.
 
-5. **Empty state.** When the search yields no results, show a helpful empty-state message instead of an empty table.
+6. **Date formatting.** Implement `formatReleaseDate` in `utils.ts` so dates render as `Jan 13, 2023` (or similar) — not `2023-01-13`. Wire it up via the column's `valueFormatter`.
 
-6. **Number formatting.** Render Spotify streams in a compact, human-readable way (e.g. `2.51B`, `985M`, `720M`) — not as raw `2510000000`.
+---
 
-7. **Date formatting.** Render release dates in a readable format (e.g. `Jan 13, 2023` or `13 Jan 2023`) — not as raw `2023-01-13`.
+## How `CMTable` Works (Quick Reference)
+
+You consume `CMTable` like this:
+
+```tsx
+import { CMTable, useCMTableSearch, CMTableSearchBar } from '../shared/CMTable';
+import type { CMColumn } from '../shared/CMTable';
+
+const columns: CMColumn<Track>[] = [
+  {
+    accessor: 'trackName',       // property on the row object
+    label: 'Track',              // header text
+    type: 'string',              // 'string' | 'number' | 'date' — drives alignment + sort comparator
+    isSortable: true,            // optional, defaults to false
+  },
+  {
+    accessor: 'spotifyStreams',
+    label: 'Spotify Streams',
+    type: 'number',
+    isSortable: true,
+    valueFormatter: ({ value }) => formatStreams(value as number),
+  },
+  // ...
+];
+
+const { filteredData, searchCriteria, handleSearchCriteria } = useCMTableSearch<Track>({
+  data: tracks,
+  searchableColumns: ['trackName', 'artist'],
+});
+
+<CMTable<Track>
+  id="tracks-table"
+  columns={columns}
+  data={filteredData}
+  initialSortColumn="spotifyStreams"
+  initialSortDirection="desc"
+  emptyStateText="No tracks match your search."
+/>
+```
+
+The full prop reference lives in `src/components/shared/CMTable/types.ts`.
 
 ---
 
@@ -48,16 +111,16 @@ These are the core requirements. Please complete all of them.
 
 If you finish the must-haves and want to go further, pick any of these. **Do as many or as few as you like** — we'd rather see one done well than three half-finished.
 
-- **Pagination** — show 10 rows per page with previous/next controls.
+- **Pagination** — show 10 rows per page with previous/next controls. (You'll either add this to `CMTable` itself or wrap the data slice in `TracksTable`. Your call.)
 - **Sticky header** — the table header stays visible when you scroll long lists.
-- **CSV export** — a button that downloads the currently visible (filtered + sorted) rows as a `.csv` file.
-- **Genre filter** — a dropdown that lets the user filter by genre, combined with the search.
-- **Loading skeleton** — a fake loading state on first mount (e.g. `setTimeout` for 800ms) showing skeleton rows.
+- **CSV export** — a button that downloads the currently visible (filtered + sorted) rows as a `.csv` file. Reuse your `valueFormatter` output.
+- **Genre filter** — a dropdown that filters by genre, combined with the search.
+- **Loading skeleton** — a fake loading state on first mount (e.g. `setTimeout` for 800ms) showing skeleton rows. `CMTable` already accepts an `isLoading` prop.
 - **Responsive layout** — the table behaves nicely on mobile (cards, horizontal scroll, or collapsing columns — your call).
-- **Unit tests** — Vitest tests for your sort/filter logic. (You'd need to add `vitest` as a dev dep.)
-- **Dark mode toggle** — a button in the header that toggles between light and dark themes.
+- **Unit tests** — Vitest tests for your formatters and any helpers. You'd need to add `vitest` as a dev dep.
+- **Dark mode toggle** — a button that toggles between light and dark themes.
 
-You do **not** need to use any UI library (no Material UI, no shadcn, no Ant Design). Plain React + CSS (or CSS modules) is preferred. You're welcome to add libraries for icons (`lucide-react`) or date formatting (`date-fns`) if you want — install them yourself.
+You do **not** need to add any UI library (no Material UI, no shadcn, no Ant Design). Plain React + CSS modules is preferred. You're welcome to add `lucide-react` for icons or `date-fns` for dates if you want.
 
 ---
 
@@ -67,37 +130,35 @@ Roughly in order of importance:
 
 1. **It works.** All must-haves function correctly, including edge cases (empty search, ties in sort, etc.).
 2. **Code quality.** Clear naming, sensible component boundaries, no dead code, no copy-pasted blocks that could be a function.
-3. **TypeScript usage.** Proper types on props, state, and helpers. No `any`. Use the `Track` type already defined in `src/types.ts`.
-4. **Component design.** Separation between data, presentation, and logic. Reusable formatters/helpers in their own module.
-5. **UX polish.** Clear sort indicators, hover states, focus states, readable empty/loading states.
-6. **README.** Update this README's "Notes" section (bottom) with a brief writeup: what you built, what tradeoffs you made, what you'd do next with more time.
+3. **TypeScript usage.** Proper types on props, state, and helpers. No `any`. Use the `Track` type and the `CMColumn<T>` generic correctly.
+4. **Component design.** Separation between data, presentation, and logic. Reusable formatters/helpers in `utils.ts`.
+5. **UX polish.** Clear sort indicators (already in `CMTable`), readable empty states, sensible spacing, hover states.
+6. **README notes.** Fill out the "Notes" section (bottom) with a brief writeup: what you built, tradeoffs, what's next.
 
 We don't care about:
 - Pixel-perfect design (we don't have mockups).
 - Test coverage percentage.
-- Using any specific styling approach (vanilla CSS, CSS modules, inline styles — all fine).
-- Brand colors. Use whatever palette feels right.
+- Using any specific styling approach (CSS modules, inline styles — all fine).
+- Brand colors. Use whatever feels right.
 
 ---
 
 ## Time Expectation
 
-We estimate this takes **2–4 hours**. Please don't spend more than 4 hours. If you run out of time, ship what you have and explain what's missing in the "Notes" section below. We'd much rather see an honest, partial submission than something stretched over a weekend.
+We estimate **2–4 hours**. Please don't spend more than 4. If you run out of time, ship what you have and explain what's missing in the "Notes" section. We'd much rather see an honest, partial submission than something stretched over a weekend.
 
 ---
 
 ## Getting Started
 
-Requirements: Node.js 18+ and npm (or yarn/pnpm).
+Requirements: Node.js 18+ and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the URL Vite prints (usually `http://localhost:5173`).
-
-The mock data is in `src/data/tracks.json` and is already typed as `Track[]` in `src/App.tsx` via `src/types.ts`. Start your work in `src/App.tsx`.
+Open the URL Vite prints (usually `http://localhost:5173`). You'll see a one-column table with all 25 tracks. That's the starting point — your TODOs are in `src/components/TracksTable/TracksTable.tsx` and `src/components/TracksTable/utils.ts`.
 
 ### Available scripts
 
@@ -121,14 +182,14 @@ The mock data is in `src/data/tracks.json` and is already typed as `Track[]` in 
 
 **What I built:**
 
-_e.g. "Implemented the must-haves plus pagination and CSV export. Used CSS modules for styles. Extracted formatters into `src/utils/format.ts`."_
+_e.g. "Implemented the must-haves plus pagination and CSV export. Extracted formatters into utils.ts and added a small `usePagination` hook."_
 
 **Tradeoffs / decisions:**
 
-_e.g. "I chose to keep the table state in a single `useReducer` instead of multiple `useState` calls because sort, search, and pagination interact."_
+_e.g. "I chose to keep all state in TracksTable instead of lifting it to App because nothing else needs it. I added an `Intl.NumberFormat` formatter instead of a manual one for better i18n behavior."_
 
 **What I'd do with more time:**
 
-_e.g. "Add Vitest tests for the sort comparator, virtualize the table for large datasets, and add keyboard navigation for accessibility."_
+_e.g. "Add Vitest tests for the formatters, virtualize the table for large datasets, and add keyboard navigation for accessibility."_
 
 **Approximate time spent:** _e.g. 3 hours_

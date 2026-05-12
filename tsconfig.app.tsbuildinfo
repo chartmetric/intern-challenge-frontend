@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/trackstable/trackstable.tsx","./src/components/trackstable/utils.ts","./src/components/shared/cmtable/cmtable.tsx","./src/components/shared/cmtable/cmtablesearchbar.tsx","./src/components/shared/cmtable/index.ts","./src/components/shared/cmtable/types.ts","./src/components/shared/cmtable/usecmtablesearch.ts"],"version":"5.9.3"}

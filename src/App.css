@@ -4,8 +4,12 @@
   padding: 32px 24px;
 }
 
+.app__header {
+  margin-bottom: 24px;
+}
+
 .app__header h1 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -14,18 +18,9 @@
 .app__subtitle {
   margin: 0;
   color: #666;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .app__main {
-  margin-top: 24px;
-}
-
-.app__placeholder {
-  background: #fff;
-  border: 1px dashed #d0d0d6;
-  border-radius: 8px;
-  padding: 24px;
-  color: #888;
-  font-size: 14px;
+  margin-top: 8px;
 }
