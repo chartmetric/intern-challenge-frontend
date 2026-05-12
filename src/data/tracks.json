@@ -1,0 +1,227 @@
+[
+  {
+    "id": "t-001",
+    "trackName": "Flowers",
+    "artist": "Miley Cyrus",
+    "isrc": "USRC12300013",
+    "spotifyStreams": 2510000000,
+    "releaseDate": "2023-01-13",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-002",
+    "trackName": "Anti-Hero",
+    "artist": "Taylor Swift",
+    "isrc": "USUG12203778",
+    "spotifyStreams": 1820000000,
+    "releaseDate": "2022-10-21",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-003",
+    "trackName": "As It Was",
+    "artist": "Harry Styles",
+    "isrc": "USSM12200612",
+    "spotifyStreams": 3210000000,
+    "releaseDate": "2022-03-31",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-004",
+    "trackName": "Cruel Summer",
+    "artist": "Taylor Swift",
+    "isrc": "USUM71918481",
+    "spotifyStreams": 2305000000,
+    "releaseDate": "2019-08-23",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-005",
+    "trackName": "Kill Bill",
+    "artist": "SZA",
+    "isrc": "USRC12203379",
+    "spotifyStreams": 2110000000,
+    "releaseDate": "2022-12-09",
+    "genre": "R&B"
+  },
+  {
+    "id": "t-006",
+    "trackName": "Last Night",
+    "artist": "Morgan Wallen",
+    "isrc": "USUG12300729",
+    "spotifyStreams": 1495000000,
+    "releaseDate": "2023-01-31",
+    "genre": "Country"
+  },
+  {
+    "id": "t-007",
+    "trackName": "Calm Down",
+    "artist": "Rema, Selena Gomez",
+    "isrc": "QM6P22200148",
+    "spotifyStreams": 2780000000,
+    "releaseDate": "2022-08-25",
+    "genre": "Afrobeats"
+  },
+  {
+    "id": "t-008",
+    "trackName": "Unholy",
+    "artist": "Sam Smith, Kim Petras",
+    "isrc": "GBUM72204812",
+    "spotifyStreams": 1650000000,
+    "releaseDate": "2022-09-22",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-009",
+    "trackName": "Vampire",
+    "artist": "Olivia Rodrigo",
+    "isrc": "USUM72308847",
+    "spotifyStreams": 985000000,
+    "releaseDate": "2023-06-30",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-010",
+    "trackName": "Espresso",
+    "artist": "Sabrina Carpenter",
+    "isrc": "USUM72404466",
+    "spotifyStreams": 1210000000,
+    "releaseDate": "2024-04-11",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-011",
+    "trackName": "Texas Hold 'Em",
+    "artist": "Beyoncé",
+    "isrc": "USSM12400123",
+    "spotifyStreams": 875000000,
+    "releaseDate": "2024-02-11",
+    "genre": "Country"
+  },
+  {
+    "id": "t-012",
+    "trackName": "Lose Control",
+    "artist": "Teddy Swims",
+    "isrc": "USUM72302648",
+    "spotifyStreams": 1400000000,
+    "releaseDate": "2023-06-23",
+    "genre": "R&B"
+  },
+  {
+    "id": "t-013",
+    "trackName": "Greedy",
+    "artist": "Tate McRae",
+    "isrc": "USUM72313829",
+    "spotifyStreams": 1755000000,
+    "releaseDate": "2023-09-15",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-014",
+    "trackName": "Snooze",
+    "artist": "SZA",
+    "isrc": "USRC12203375",
+    "spotifyStreams": 1305000000,
+    "releaseDate": "2022-12-09",
+    "genre": "R&B"
+  },
+  {
+    "id": "t-015",
+    "trackName": "Beautiful Things",
+    "artist": "Benson Boone",
+    "isrc": "USAT22400173",
+    "spotifyStreams": 1925000000,
+    "releaseDate": "2024-01-18",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-016",
+    "trackName": "Lovin On Me",
+    "artist": "Jack Harlow",
+    "isrc": "USAT22307956",
+    "spotifyStreams": 1105000000,
+    "releaseDate": "2023-11-10",
+    "genre": "Hip-Hop"
+  },
+  {
+    "id": "t-017",
+    "trackName": "Stick Season",
+    "artist": "Noah Kahan",
+    "isrc": "USUM72213825",
+    "spotifyStreams": 1050000000,
+    "releaseDate": "2022-07-08",
+    "genre": "Folk"
+  },
+  {
+    "id": "t-018",
+    "trackName": "Murder On The Dancefloor",
+    "artist": "Sophie Ellis-Bextor",
+    "isrc": "GBAAA0100012",
+    "spotifyStreams": 720000000,
+    "releaseDate": "2001-12-03",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-019",
+    "trackName": "Paint The Town Red",
+    "artist": "Doja Cat",
+    "isrc": "USRC12302938",
+    "spotifyStreams": 1655000000,
+    "releaseDate": "2023-08-04",
+    "genre": "Hip-Hop"
+  },
+  {
+    "id": "t-020",
+    "trackName": "Cupid (Twin Ver.)",
+    "artist": "FIFTY FIFTY",
+    "isrc": "KRA382300011",
+    "spotifyStreams": 955000000,
+    "releaseDate": "2023-02-24",
+    "genre": "K-Pop"
+  },
+  {
+    "id": "t-021",
+    "trackName": "I Remember Everything",
+    "artist": "Zach Bryan, Kacey Musgraves",
+    "isrc": "USUG12305828",
+    "spotifyStreams": 855000000,
+    "releaseDate": "2023-08-25",
+    "genre": "Country"
+  },
+  {
+    "id": "t-022",
+    "trackName": "Strangers",
+    "artist": "Kenya Grace",
+    "isrc": "USUM72313942",
+    "spotifyStreams": 880000000,
+    "releaseDate": "2023-08-25",
+    "genre": "Electronic"
+  },
+  {
+    "id": "t-023",
+    "trackName": "Si No Estás",
+    "artist": "Iñigo Quintero",
+    "isrc": "USUM72308290",
+    "spotifyStreams": 675000000,
+    "releaseDate": "2022-07-15",
+    "genre": "Latin"
+  },
+  {
+    "id": "t-024",
+    "trackName": "Houdini",
+    "artist": "Dua Lipa",
+    "isrc": "GBAHT2300734",
+    "spotifyStreams": 1150000000,
+    "releaseDate": "2023-11-09",
+    "genre": "Pop"
+  },
+  {
+    "id": "t-025",
+    "trackName": "Water",
+    "artist": "Tyla",
+    "isrc": "USRC12300989",
+    "spotifyStreams": 1255000000,
+    "releaseDate": "2023-07-28",
+    "genre": "Afrobeats"
+  }
+]
